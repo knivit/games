@@ -8,6 +8,7 @@ import static com.tsoft.dune2.file.CFile.EOF;
 import static com.tsoft.dune2.file.CFile.fopen;
 import static com.tsoft.dune2.file.ConvertCase.*;
 import static com.tsoft.dune2.file.SearchDirectory.*;
+import static com.tsoft.dune2.include.Multichar.CC_FORM;
 import static com.tsoft.dune2.ini.IniFileService.IniFile_GetString;
 import static com.tsoft.dune2.os.EndianService.HTOBE32;
 import static com.tsoft.dune2.utils.CFunc.*;

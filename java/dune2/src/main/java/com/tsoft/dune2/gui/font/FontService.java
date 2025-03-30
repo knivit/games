@@ -10,9 +10,9 @@ public class FontService {
     static Font g_fontNew6p = null;
     static Font g_fontNew8p = null;
 
-    static int g_fontCharOffset = -1;
+    public static int g_fontCharOffset = -1;
 
-    static Font g_fontCurrent = null;
+    public static Font g_fontCurrent = null;
 
     /**
      * Get the width of a char in pixels.
@@ -111,7 +111,7 @@ public class FontService {
      *
      * @param font The pointer of the font to use.
      */
-    static void Font_Select(Font f) {
+    public static void Font_Select(Font f) {
         if (f == null) return;
 
         g_fontCurrent = f;

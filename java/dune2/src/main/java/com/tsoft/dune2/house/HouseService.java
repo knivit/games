@@ -8,6 +8,7 @@ import com.tsoft.dune2.unit.Unit;
 
 import static com.tsoft.dune2.audio.DriverService.Driver_Voice_IsPlaying;
 import static com.tsoft.dune2.audio.SoundService.Sound_Output_Feedback;
+import static com.tsoft.dune2.audio.SoundService.Voice_Play;
 import static com.tsoft.dune2.gfx.GfxService.GFX_Screen_GetSize_ByIndex;
 import static com.tsoft.dune2.gfx.GfxService.GFX_Screen_Get_ByIndex;
 import static com.tsoft.dune2.gfx.Screen.SCREEN_0;
@@ -17,6 +18,7 @@ import static com.tsoft.dune2.gui.ViewportService.GUI_Widget_Viewport_RedrawMap;
 import static com.tsoft.dune2.house.HouseType.*;
 import static com.tsoft.dune2.map.MapService.Map_FindLocationTile;
 import static com.tsoft.dune2.opendune.OpenDuneService.*;
+import static com.tsoft.dune2.os.Sleep.sleepIdle;
 import static com.tsoft.dune2.pool.PoolHouseService.House_Find;
 import static com.tsoft.dune2.pool.PoolHouseService.House_Get_ByIndex;
 import static com.tsoft.dune2.pool.PoolStructureService.Structure_Find;

@@ -385,7 +385,7 @@ public class SoundService {
      * Start a new speech fragment if possible.
      * @return Sound is produced.
      */
-    static boolean Sound_StartSpeech() {
+    public static boolean Sound_StartSpeech() {
         if (g_gameConfig.sounds == 0) return false;
 
         if (Driver_Voice_IsPlaying()) return true;

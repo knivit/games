@@ -1,5 +1,7 @@
 package com.tsoft.dune2.gui;
 
+import static com.tsoft.dune2.gfx.GfxService.GFX_ClearScreen;
+
 /**
  * flags used for GUI_DrawSprite()
  */
@@ -34,4 +36,8 @@ public class Gui {
 
     /* position posX,posY is relative to center of sprite */
     public static final int DRAWSPRITE_FLAG_CENTER = 0x8000;
+
+    public static void GUI_ClearScreen(int screenID) {
+        GFX_ClearScreen(screenID);
+    }
 }

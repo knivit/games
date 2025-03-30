@@ -200,7 +200,7 @@ public class StringService {
         return ptr;
     }
 
-    static void String_Trim(char *string) {
+    public static void String_Trim(char *string) {
         char *s = string + strlen(string) - 1;
         while (s >= string && isspace((uint8)*s)) {
 		    *s = '\0';

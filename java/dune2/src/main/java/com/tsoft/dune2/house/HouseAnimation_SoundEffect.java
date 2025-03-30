@@ -5,7 +5,8 @@ package com.tsoft.dune2.house;
  *  stops when voiceID is 0xFF.
  */
 public class HouseAnimation_SoundEffect {
-    int animationID;                       /* The which AnimationID this SoundEffect belongs. */
-    int voiceID;                           /* The SoundEffect to play. */
-    int wait;                              /* How long to wait before we play this SoundEffect. */
+
+    public int animationID;                       /* The which AnimationID this SoundEffect belongs. */
+    public int voiceID;                           /* The SoundEffect to play. */
+    public int wait;                              /* How long to wait before we play this SoundEffect. */
 }

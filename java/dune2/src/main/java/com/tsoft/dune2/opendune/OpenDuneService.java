@@ -14,11 +14,13 @@ import com.tsoft.dune2.structure.Structure;
 import com.tsoft.dune2.unit.Unit;
 import com.tsoft.dune2.unit.UnitInfo;
 import com.tsoft.dune2.video.VideoScaleFilter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Arrays;
 
 import static com.tsoft.dune2.animation.AnimationService.Animation_Init;
-import static com.tsoft.dune2.audio.SoundService.Sound_Output_Feedback;
+import static com.tsoft.dune2.audio.DriverService.Driver_Voice_IsPlaying;
+import static com.tsoft.dune2.audio.SoundService.*;
 import static com.tsoft.dune2.config.ConfigService.*;
 import static com.tsoft.dune2.explosion.ExplosionService.Explosion_Init;
 import static com.tsoft.dune2.file.FileService.*;
@@ -35,6 +37,8 @@ import static com.tsoft.dune2.house.HouseType.HOUSE_INVALID;
 import static com.tsoft.dune2.house.HouseType.HOUSE_MERCENARY;
 import static com.tsoft.dune2.ini.IniFileService.IniFile_GetInteger;
 import static com.tsoft.dune2.ini.IniFileService.IniFile_GetString;
+import static com.tsoft.dune2.ini.IniService.Ini_GetString;
+import static com.tsoft.dune2.ini.IniService.Ini_SetString;
 import static com.tsoft.dune2.input.InputFlagsEnum.*;
 import static com.tsoft.dune2.input.InputMouseMode.INPUT_MOUSE_MODE_NORMAL;
 import static com.tsoft.dune2.input.InputService.*;
@@ -56,6 +60,8 @@ import static com.tsoft.dune2.structure.StructureService.*;
 import static com.tsoft.dune2.table.TableStructureInfo.g_table_structureInfo;
 import static com.tsoft.dune2.structure.StructureState.STRUCTURE_STATE_READY;
 import static com.tsoft.dune2.structure.StructureType.*;
+import static com.tsoft.dune2.table.TableUnitInfo.g_table_unitInfo;
+import static com.tsoft.dune2.table.TableWidgetInfo.g_table_gameWidgetInfo;
 import static com.tsoft.dune2.team.TeamService.GameLoop_Team;
 import static com.tsoft.dune2.tile.TileService.Tile_Center;
 import static com.tsoft.dune2.tile.TileService.Tile_PackTile;
@@ -71,6 +77,7 @@ import static com.tsoft.dune2.video.VideoScaleFilter.FILTER_NEAREST_NEIGHBOR;
 import static com.tsoft.dune2.video.VideoWin32Service.*;
 import static java.lang.Long.max;
 
+@Slf4j
 public class OpenDuneService extends Game {
 
     public static SpriteBatch batch;
@@ -549,10 +556,10 @@ public class OpenDuneService extends Game {
     }
 
     static void ReadProfileIni(String filename) {
-        char *source;
+        byte[] source;
         char *key;
         char *keys;
-        char buffer[120];
+        char[] buffer = new char[120];
         int locsi;
 
         if (filename == null) return;
@@ -560,10 +567,10 @@ public class OpenDuneService extends Game {
 
         source = GFX_Screen_Get_ByIndex(SCREEN_1);
 
-        memset(source, 0, 32000);
+        Arrays.fill(source, (byte) 0); // 32000 bytes
         File_ReadBlockFile(filename, source, GFX_Screen_GetSize_ByIndex(SCREEN_1));
 
-        keys = source + strlen(source) + 5000;
+        keys = source + source.length + 5000;
 	    *keys = '\0';
 
         Ini_GetString("construct", null, keys, keys, 2000, source);
@@ -1042,7 +1049,7 @@ public class OpenDuneService extends Game {
                 if (!g_debugScenario && !g_debugSkipDialogs) {
                     GUI_Mentat_ShowBriefing();
                 } else {
-                    Debug("Skipping GUI_Mentat_ShowBriefing()\n");
+                    log.debug("Skipping GUI_Mentat_ShowBriefing()");
                 }
 
                 g_gameMode = GM_NORMAL;

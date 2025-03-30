@@ -2306,7 +2306,7 @@ public class GuiService {
      * @param first The index of the first colour to set.
      * @param last The index of the last colour to set.
      */
-    static void GUI_InitColors(byte[] colours, int first, int last) {
+    public static void GUI_InitColors(byte[] colours, int first, int last) {
         int i;
 
         first &= 0xF;

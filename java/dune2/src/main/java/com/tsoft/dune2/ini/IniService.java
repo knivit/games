@@ -145,7 +145,7 @@ public class IniService {
         return atoi(buffer);
     }
 
-    static void Ini_SetString(String category, String key, String value, char *source) {
+    public static void Ini_SetString(String category, String key, String value, char *source) {
         char *s;
         char buffer[120];
 
