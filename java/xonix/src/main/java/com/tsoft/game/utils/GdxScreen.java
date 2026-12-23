@@ -19,7 +19,7 @@ public class GdxScreen {
     private char startChar;
 
     private final OrthographicCamera camera;
-    private final SpriteBatch batch;
+    private SpriteBatch batch;
 
     private Sprite[] sprites;
     private Sprite[] invSprites;
@@ -122,6 +122,7 @@ public class GdxScreen {
     public void dispose() {
         if (batch != null) {
             batch.dispose();
+            batch = null;
         }
     }
 }
