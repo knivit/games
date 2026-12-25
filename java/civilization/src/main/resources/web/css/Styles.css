@@ -1,0 +1,226 @@
+/* to remove the top and left whitespace */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* These are full screen */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/** ---------------------------------------------
+              R O O T   T A B L E
+    +--------------+--------------------------+
+    |              |                          |
+    |    STATUS    |                          |
+    |              |                          |
+    |              |                          |
+    | C            |           MAP            |
+    | O            |                          |
+    | M            |                          |
+    | M            |                          |
+    | A            |                          |
+    + N -----------+                          |
+    | D   CONTROL  |                          |
+    +--------------+--------------------------+
+
+ ** --------------------------------------------- */
+
+#root_table {
+    width: 100%;
+    height: 100%;
+    table-layout:fixed;
+    overflow: none;
+}
+
+/** Command Panel */
+
+#command_window {
+    width: 20%;
+    vertical-align: 0px;
+}
+
+/** Status Panel */
+
+#status_row {
+    vertical-align: top;
+    background-color: #e3e3af;
+}
+
+#status_div {
+    overflow-y: auto;
+    height: 100%;
+    width: 100%;
+}
+
+/** Control Panel */
+
+#control_table {
+    width: 100%;
+    text-align: center;
+    background-color: #316267;
+}
+
+#control_row {
+    height: 60px;
+    background-color: #e3e3af;
+}
+
+#control_div {
+    height: 100%;
+    width: 100%;
+}
+
+/** Map */
+
+#map_window {
+    overflow: none;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    display: block;
+}
+
+/** ---------------------------------------------
+
+    +---------------------+
+    |     Navigation      |
+    +---------------------+
+    |       Paging        |
+    +---------------------+
+    |       Title         |
+    +---------------------+
+    |        Info         |
+    +---------------------+
+    |       Actions       |
+    +---------------------+
+    |       Legend        |
+    +---------------------+
+
+ Navigation - a panel with buttons to view civilizations, cities etc
+ Paging - a paging panel
+ Title - brief info for the selection (a tile, a city, an unit etc)
+ Info - detailed information for the selection
+ Actions - possible actions for the selection (move, build etc)
+ Legend - a legend for the header of Info or Actions tables
+
+ ** --------------------------------------------- */
+
+/** Navigation */
+
+#navigation_panel {
+    width: 100%;
+    display: table;
+    background-color: #e3e3af;
+}
+
+#navigation_panel td {
+    padding: 2px 4px 2px 4px;
+}
+
+#navigation_panel button {
+    width: 100%;
+    height: 150%;
+}
+
+/** Paging */
+
+#paging_panel {
+    width: 100%;
+    display: table;
+    background-color: #e3ed5f;
+}
+
+#paging_panel td {
+    padding: 2px 4px 2px 4px;
+    text-align: center;
+}
+
+#paging_panel button {
+    width: 100%;
+    height: 150%;
+}
+
+/** Title */
+
+#title_table {
+    width: 100%;
+    display: table;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    border-collapse: collapse;
+}
+
+#title_table image {
+    padding: 2px 4px 2px 4px;
+    text-align: center;
+}
+
+#title_table td {
+    text-align: center;
+}
+
+/** Info */
+#info_table {
+    width: 100%;
+    display: table;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    border-collapse: collapse;
+}
+
+#info_table th {
+    width: 100%;
+    background-color: #b0b8de;
+    text-align: center;
+    border: 1px solid green;
+}
+
+#info_table td {
+    border: 1px solid green;
+    padding: 2px 4px 2px 4px;
+    text-align: left;
+}
+
+#info_table button {
+    width:100%;
+}
+
+/** Actions */
+
+#actions_table {
+    width: 100%;
+    display: table;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    border-collapse: collapse;
+}
+
+#actions_table th {
+    width: 100%;
+    background-color: #b0b8de;
+    text-align: center;
+    border: 1px solid green;
+}
+
+#actions_table td {
+    border: 1px solid green;
+    padding: 2px 4px 2px 4px;
+    text-align: left;
+}
+
+#actions_table button {
+    width:100%;
+}
+
+/** Legend */
+#legend_table {
+    display: table;
+    font-size: 75%;
+}

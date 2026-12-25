@@ -1,0 +1,24 @@
+package com.tsoft.civilization.action;
+
+import lombok.Getter;
+
+@Getter
+public class ActionResult<T> {
+
+    private boolean failed;
+    private String msg;
+    private T res;
+
+    public static <T> ActionResult<T> success(T res) {
+        ActionResult<T> result = new ActionResult<>();
+        result.res = res;
+        return result;
+    }
+
+    public static <T> ActionResult<T> fail(String msg) {
+        ActionResult<T> result = new ActionResult<>();
+        result.failed = true;
+        result.msg = msg;
+        return result;
+    }
+}
