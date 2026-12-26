@@ -5,6 +5,8 @@ import lombok.Getter;
 @Getter
 public class ActionResult<T> {
 
+    public static final ActionResult<?> SUCCESS_RESULT = ActionResult.success(null);
+
     private boolean failed;
     private String msg;
     private T res;

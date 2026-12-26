@@ -3,7 +3,6 @@ package com.tsoft.civilization.game.action;
 import com.tsoft.civilization.action.ActionResult;
 import com.tsoft.civilization.entity.civilization.Civilization;
 import com.tsoft.civilization.entity.nation.Nation;
-import com.tsoft.civilization.entity.tilemap.TileMap;
 import com.tsoft.civilization.entity.world.World;
 import com.tsoft.civilization.game.Game;
 
@@ -13,18 +12,10 @@ import java.util.Map;
 
 import static com.tsoft.civilization.entity.civilization.action.CreateCivilizationAction.createCivilization;
 import static com.tsoft.civilization.entity.nation.action.CreateNationAction.createNation;
-import static com.tsoft.civilization.entity.world.action.CreateWorldAction.createWorld;
 
 public class CreateGameAction {
 
-    public static ActionResult<Game> createGame(int width, int height, List<String> nations, int year) {
-        // Create World
-        ActionResult<World> createWorldResult = createWorld(width, height);
-        if (createWorldResult.isFailed()) {
-            return ActionResult.fail(createWorldResult);
-        }
-        World world = createWorldResult.getRes();
-
+    public static ActionResult<Game> createGame(List<String> nations, World world, int year) {
         // Create Civilizations
         Map<String, Civilization> civilizations = new HashMap<>();
         for (String nationName : nations) {
