@@ -15,6 +15,10 @@ public class ActionResult<T> {
         return result;
     }
 
+    public static <T> ActionResult<T> fail(ActionResult<?> res) {
+        return fail(res.msg);
+    }
+
     public static <T> ActionResult<T> fail(String msg) {
         ActionResult<T> result = new ActionResult<>();
         result.failed = true;

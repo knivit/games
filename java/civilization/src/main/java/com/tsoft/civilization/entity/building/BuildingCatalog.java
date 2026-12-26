@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class BuildingCatalog {
 
-    private static final Map<String, BuildingJson> CATALOG = loadCatalog("/assets/assets/jsons/Civ V - Gods & Kings/Buildings.json");
+    private static final Map<String, BuildingJson> CATALOG = loadCatalog("Buildings.json");
 
     public static BuildingJson getByName(String name) {
         return CATALOG.get(name);
