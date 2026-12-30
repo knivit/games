@@ -1,28 +1,28 @@
-package mock;
+package com.tsoft.civilization.entity.tilemapgenerator.generator;
 
 import com.tsoft.civilization.action.ActionResult;
 import com.tsoft.civilization.entity.terrain.Terrain;
 import com.tsoft.civilization.entity.tile.Tile;
 import com.tsoft.civilization.entity.tilemap.TileMap;
-import com.tsoft.civilization.entity.tilemap.TileMapGenerator;
-import lombok.Getter;
+import com.tsoft.civilization.entity.tilemapgenerator.TileMapGenerator;
+import com.tsoft.civilization.entity.tilemapgenerator.TileMapGeneratorOptions;
+import com.tsoft.civilization.utils.json.JsonLoader;
 
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static com.tsoft.civilization.action.ActionResult.SUCCESS_RESULT;
 import static com.tsoft.civilization.entity.terrain.action.CreateTerrainAction.createTerrain;
 import static com.tsoft.civilization.entity.tile.action.GenerateTileAction.createTile;
 
-public class MockTileMapGenerator implements TileMapGenerator {
+public class TextMapGenerator implements TileMapGenerator {
 
-    public static final MockTileMapGenerator SIMPLE_TILES_MAP = MockTileMapGenerator.of(
-        " |0 1 2 3 ",
-        "-+--------",
-        "0|. . g . ",
-        "1| . p g .",
-        "2|. . g . ",
-        "3| . . . .");
+    public static final TextMapGenerator TEXT_MAP_GENERATOR = new TextMapGenerator();
 
     private static final Map<Character, String> TILE_CODES = new HashMap<>();
 
@@ -51,36 +51,28 @@ public class MockTileMapGenerator implements TileMapGenerator {
         TILE_CODES.put('r', "River");
     }
 
-    @Getter
-    private int width;
-
-    @Getter
-    private int height;
-
-    private int layerCount;
-    private String[] lines;
-
-    public static MockTileMapGenerator of(String ... lines) {
-        return of(1, lines);
-    }
-
-    public static MockTileMapGenerator of(int layerCount, String ... lines) {
-        MockTileMapGenerator generator = new MockTileMapGenerator();
-
-        generator.width = (lines[0].length() - 2) / 2;
-        generator.height = lines.length / layerCount - 2;
-        generator.layerCount = layerCount;
-        generator.lines = lines;
-
-        return generator;
-    }
-
     @Override
-    public ActionResult<TileMap> generate(int width, int height) {
+    public ActionResult<TileMap> generate(TileMapGeneratorOptions options) {
+        if (options.getTextMapFileName() == null) {
+            throw new IllegalArgumentException("textMapFileName can't be empty");
+        }
+
+        List<String> lines;
+        try {
+            URI fileName = JsonLoader.class.getResource(options.getTextMapFileName()).toURI();
+            lines = Files.lines(Paths.get(fileName), StandardCharsets.UTF_8).toList();
+        } catch (Exception ex) {
+            throw new IllegalStateException(ex);
+        }
+
+        int layerCount = 1;
+        int width = (lines.get(1).length() - 2) / 2;
+        int height = lines.size() / layerCount - 2;
+
         Tile[][] tiles = new Tile[width][height];
         for (int layer = 0; layer < layerCount; layer ++) {
-            for (int y = 2; y < lines.length / layerCount; y ++) {
-                ActionResult<?> res = generateLine(tiles, y - 2, lines[y * layerCount + layer], (layer == 0));
+            for (int y = 2; y < lines.size() / layerCount; y ++) {
+                ActionResult<?> res = generateLine(tiles, y - 2, lines.get(y * layerCount + layer), (layer == 0));
                 if (res.isFailed()) {
                     return ActionResult.fail(res);
                 }

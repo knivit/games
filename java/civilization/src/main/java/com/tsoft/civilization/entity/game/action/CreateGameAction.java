@@ -1,10 +1,10 @@
-package com.tsoft.civilization.game.action;
+package com.tsoft.civilization.entity.game.action;
 
 import com.tsoft.civilization.action.ActionResult;
 import com.tsoft.civilization.entity.civilization.Civilization;
 import com.tsoft.civilization.entity.nation.Nation;
 import com.tsoft.civilization.entity.world.World;
-import com.tsoft.civilization.game.Game;
+import com.tsoft.civilization.entity.game.Game;
 
 import java.util.HashMap;
 import java.util.List;
@@ -15,7 +15,7 @@ import static com.tsoft.civilization.entity.nation.action.CreateNationAction.cre
 
 public class CreateGameAction {
 
-    public static ActionResult<Game> createGame(List<String> nations, World world, int year) {
+    public static ActionResult<Game> createGame(World world, List<String> nations) {
         // Create Civilizations
         Map<String, Civilization> civilizations = new HashMap<>();
         for (String nationName : nations) {
@@ -41,7 +41,6 @@ public class CreateGameAction {
         }
 
         Game game = new Game()
-            .setYear(year)
             .setWorld(world)
             .setCivilizations(civilizations);
 

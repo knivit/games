@@ -1,4 +1,4 @@
-package com.tsoft.civilization.game;
+package com.tsoft.civilization.entity.game;
 
 import com.tsoft.civilization.entity.civilization.Civilization;
 import com.tsoft.civilization.entity.world.World;
@@ -11,7 +11,6 @@ import java.util.Map;
 @Accessors(chain = true)
 public class Game {
 
-    private int year;
     private World world;
     private Map<String, Civilization> civilizations;
 }

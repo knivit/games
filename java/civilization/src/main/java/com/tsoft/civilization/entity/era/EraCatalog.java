@@ -9,7 +9,11 @@ public class EraCatalog {
     private static final Map<String, EraJson> CATALOG = loadCatalog("Eras.json");
 
     public static EraJson getByName(String name) {
-        return CATALOG.get(name);
+        EraJson era = CATALOG.get(name);
+        if (era == null) {
+            throw new IllegalArgumentException("Unknown era " + name);
+        }
+        return era;
     }
 
     private static Map<String, EraJson> loadCatalog(String jsonFileName) {
