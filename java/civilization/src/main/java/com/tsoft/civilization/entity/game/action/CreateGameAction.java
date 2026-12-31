@@ -31,7 +31,7 @@ public class CreateGameAction {
             Nation nation = createNationResult.getRes();
 
             // Create Civilization
-            ActionResult<Civilization> createCivilizationResult = createCivilization(nation);
+            ActionResult<Civilization> createCivilizationResult = createCivilization(nation, world.getTileMap());
             if (createCivilizationResult.isFailed()) {
                 return ActionResult.fail(createCivilizationResult);
             }

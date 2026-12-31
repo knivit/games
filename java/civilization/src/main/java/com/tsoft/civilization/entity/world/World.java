@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class World {
 
+    private boolean finished;
     private WorldYear worldYear;
     private TileMap tileMap;
 }
