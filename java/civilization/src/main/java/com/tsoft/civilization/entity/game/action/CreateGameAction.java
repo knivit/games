@@ -7,15 +7,19 @@ import com.tsoft.civilization.entity.world.World;
 import com.tsoft.civilization.entity.game.Game;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tsoft.civilization.entity.civilization.action.CreateCivilizationAction.createCivilization;
+import static com.tsoft.civilization.entity.nation.action.AddRandomNationsAction.addRandomNations;
 import static com.tsoft.civilization.entity.nation.action.CreateNationAction.createNation;
 
 public class CreateGameAction {
 
-    public static ActionResult<Game> createGame(World world, List<String> nations) {
+    public static ActionResult<Game> createGame(World world, int civilizationCount, Set<String> selectedNations) {
+        // Add random nations
+        Set<String> nations = addRandomNations(civilizationCount, selectedNations);
+
         // Create Civilizations
         Map<String, Civilization> civilizations = new HashMap<>();
         for (String nationName : nations) {
